@@ -3,7 +3,7 @@
 
 import fetch from 'node-fetch';
 
-const BASE_URL = 'http://localhost:5000' ;
+const BASE_URL = ' https://messmate-ksxk.onrender.com' ;
 
 async function testAuth() {
     console.log('🔧 Testing Authentication Endpoints...\n');
