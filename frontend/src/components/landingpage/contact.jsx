@@ -5,10 +5,56 @@ import { X } from "lucide-react"
 
 export default function Contact() {
   const [showForm, setShowForm] = useState(false)
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState('')
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }))
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setSubmitStatus('')
+
+    // Basic validation
+    if (!formData.name || !formData.email || !formData.message) {
+      setSubmitStatus('Please fill in all fields')
+      setIsSubmitting(false)
+      return
+    }
+
+    try {
+      // Simulate form submission (replace with actual API call)
+      await new Promise(resolve => setTimeout(resolve, 1000))
+      
+      setSubmitStatus('Message sent successfully!')
+      setFormData({ name: '', email: '', message: '' })
+      
+      // Auto close after success
+      setTimeout(() => {
+        setShowForm(false)
+        setSubmitStatus('')
+      }, 2000)
+    } catch (error) {
+      setSubmitStatus('Failed to send message. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   return (
     <>
-      {/* {showForm && (
+      {showForm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4">
           <div className="w-full max-w-[700px] bg-[rgba(255,255,255,.05)] border border-[rgba(255,255,255,.1)] px-6 py-10 sm:px-10 rounded-2xl backdrop-blur-md relative">
             <button
@@ -61,13 +107,21 @@ export default function Contact() {
         <p className="mb-8 text-ring max-w-[550px] text-center w-full px-2">
           Got a question? Just reach out—we’d love to hear from you!
         </p>
-        <a
-          href="mailto:anasnajam14@gmail.com"
-          className="text-[18px] bg-chart-5 px-6 py-3 rounded-xl cursor-pointer inline-block"
-        >
-          Let&apos;s Chat
-        </a>
-      </div> */}
+        <div className="flex flex-col sm:flex-row gap-4 items-center">
+          <button
+            onClick={() => setShowForm(true)}
+            className="text-[18px] bg-chart-5 px-6 py-3 rounded-xl cursor-pointer hover:bg-chart-5/90 transition-colors"
+          >
+            Contact Form
+          </button>
+          <a
+            href="mailto:anasnajam14@gmail.com"
+            className="text-[18px] bg-transparent border border-chart-5 text-chart-5 px-6 py-3 rounded-xl cursor-pointer inline-block hover:bg-chart-5 hover:text-black transition-colors"
+          >
+            Email Us
+          </a>
+        </div>
+      </div>
     </>
   )
 }

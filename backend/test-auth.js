@@ -3,7 +3,7 @@
 
 import fetch from 'node-fetch';
 
-const BASE_URL = 'https://messmanagement-backend-22bu.onrender.com' ;
+const BASE_URL = 'http://localhost:5000' ;
 
 async function testAuth() {
     console.log('🔧 Testing Authentication Endpoints...\n');
